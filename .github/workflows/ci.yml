@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements-dev.txt
+          pip install -e .
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Unit tests (pandas and Polars)
+        run: pytest -q
+      - name: Check that the dbt project is valid
+        run: dbt parse --project-dir dbt --profiles-dir dbt
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci

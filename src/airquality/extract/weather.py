@@ -38,8 +38,7 @@ def fetch_hourly(past_days: int) -> list[dict]:
     # Turn that into one dictionary per hour.
     hourly = payload["hourly"]
     records = [
-        dict(zip(hourly.keys(), row, strict=True))
-        for row in zip(*hourly.values(), strict=True)
+        dict(zip(hourly.keys(), row, strict=True)) for row in zip(*hourly.values(), strict=True)
     ]
     log.info("Open-Meteo: %d hourly records", len(records))
     return records

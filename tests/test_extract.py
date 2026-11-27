@@ -18,8 +18,10 @@ def test_fires_csv_without_header_is_an_error():
 
 
 def test_fires_csv_keeps_only_known_columns():
-    text = "latitude,longitude,acq_date,acq_time,satellite,confidence,frp,daynight,extra\n" \
-           "29.4,76.9,2026-11-08,658,N20,n,3.6,D,ignored\n"
+    text = (
+        "latitude,longitude,acq_date,acq_time,satellite,confidence,frp,daynight,extra\n"
+        "29.4,76.9,2026-11-08,658,N20,n,3.6,D,ignored\n"
+    )
     [row] = fires._parse_csv(text)
     assert row["acq_time"] == "658"  # kept as text, leading zeros not guessed
     assert "extra" not in row
@@ -45,14 +47,25 @@ def test_chunks_cover_the_whole_period(monkeypatch):
 
 
 def test_live_sensor_wins_over_dead_one(monkeypatch):
-    payload = {"results": [
-        {"id": 35, "parameter": {"name": "pm25", "units": "µg/m³"},
-         "datetimeLast": {"utc": "2018-02-21T21:15:00Z"}},
-        {"id": 12234787, "parameter": {"name": "pm25", "units": "µg/m³"},
-         "datetimeLast": {"utc": "2026-11-12T05:30:00Z"}},
-        {"id": 9, "parameter": {"name": "o3", "units": "µg/m³"},
-         "datetimeLast": {"utc": "2026-11-12T05:30:00Z"}},
-    ]}
+    payload = {
+        "results": [
+            {
+                "id": 35,
+                "parameter": {"name": "pm25", "units": "µg/m³"},
+                "datetimeLast": {"utc": "2018-02-21T21:15:00Z"},
+            },
+            {
+                "id": 12234787,
+                "parameter": {"name": "pm25", "units": "µg/m³"},
+                "datetimeLast": {"utc": "2026-11-12T05:30:00Z"},
+            },
+            {
+                "id": 9,
+                "parameter": {"name": "o3", "units": "µg/m³"},
+                "datetimeLast": {"utc": "2026-11-12T05:30:00Z"},
+            },
+        ]
+    }
 
     class Reply:
         def json(self):
