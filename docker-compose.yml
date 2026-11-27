@@ -1,4 +1,5 @@
-# Three services: the warehouse, the scheduler, and the dashboard.
+# Two services: the warehouse and the scheduler. The dashboard is Power BI Desktop,
+# which runs on your computer and connects to the warehouse port below.
 # Start them one at a time as the guide reaches each step.
 # Every ${NAME} below is read from the .env file next to this one.
 
@@ -9,7 +10,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD}
+      GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD}  # password of the read-only BI login (Power BI)
     ports:
       - "127.0.0.1:${POSTGRES_PORT}:5432"  # port on your computer : port inside Docker
     volumes:
@@ -56,25 +57,6 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-  grafana:
-    image: grafana/grafana:13.0.2
-    environment:
-      GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
-      GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
-    ports:
-      - "127.0.0.1:${GRAFANA_PORT:-3001}:3000"  # 3000 is taken by another project
-    volumes:
-      - grafana_data:/var/lib/grafana
-      - ./grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
-    depends_on:
-      postgres:
-        condition: service_healthy
-    restart: unless-stopped
-
 volumes:
   pgdata:
   pipeline_data:
-  grafana_data:

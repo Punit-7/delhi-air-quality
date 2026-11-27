@@ -11,7 +11,7 @@ bad-weather days, pressure on stubble burning, or firecracker enforcement.
 
 ## What "done" looks like
 1. A pipeline that refreshes every hour without anyone touching it.
-2. A Grafana dashboard that answers "how bad is it right now, and where?"
+2. A Power BI dashboard that answers "how bad is it right now, and where?"
 3. A short written finding with numbers, limits, and one recommendation.
 
 ## Metrics

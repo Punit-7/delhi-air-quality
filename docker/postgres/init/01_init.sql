@@ -52,7 +52,7 @@ CREATE TABLE raw.fire_detections (
     PRIMARY KEY (latitude, longitude, detected_at, satellite)
 );
 
--- A read-only login for Grafana. It can see the marts and nothing else.
+-- A read-only login for the BI tool (Power BI). It can see the marts and nothing else.
 -- The password comes from the GRAFANA_DB_PASSWORD variable in .env.
 \set grafana_password `echo "$GRAFANA_DB_PASSWORD"`
 CREATE ROLE grafana_reader LOGIN PASSWORD :'grafana_password';

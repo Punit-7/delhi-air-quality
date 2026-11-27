@@ -30,7 +30,7 @@ models:
   - name: fct_city_hourly
     description: >
       One row per hour for the city: average PM2.5 beside weather, the previous
-      day's fire count and a Diwali-night flag. Grafana and the analysis read this.
+      day's fire count and a Diwali-night flag. Power BI and the analysis read this.
     columns:
       - name: measured_at
         data_tests:
